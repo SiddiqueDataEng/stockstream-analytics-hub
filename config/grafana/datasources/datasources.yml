@@ -1,0 +1,23 @@
+apiVersion: 1
+
+datasources:
+  - name: ClickHouse
+    type: clickhouse
+    url: http://clickhouse:8123
+    access: proxy
+    database: stocks
+    basicAuth: true
+    basicAuthUser: admin
+    secureJsonData:
+      basicAuthPassword: admin123
+
+  - name: Prometheus
+    type: prometheus
+    url: http://prometheus:9090
+    access: proxy
+    isDefault: true
+
+  - name: Redis
+    type: redis-datasource
+    url: redis://redis:6379
+    access: proxy
